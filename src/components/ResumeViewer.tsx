@@ -22,7 +22,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
-            Education, training, projects, achievements and {certifications.length} certifications — view it here or take a copy with you.
+            Education, experience, projects, achievements and {certifications.length} certifications — view it here or take a copy with you.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Magnetic className="w-full">
@@ -38,7 +38,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
             <Magnetic className="w-full">
               <a
                 href={profile.resumePdf}
-                download="Sushmita_Dasari_Resume.pdf"
+                download="Imam_Hasan_Rafin_Resume.pdf"
                 data-cursor="link"
                 className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold text-bone transition hover:bg-white/15"
               >
@@ -48,7 +48,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
           </div>
           <dl className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-white/10 text-center">
             {[
-              { v: education[0].score.replace('CGPA ', ''), k: 'CGPA' },
+              { v: education[0].score.replace('CGPA ', '').split(' ')[0], k: 'CGPA' },
               { v: String(projects.length), k: 'Originals' },
               { v: String(certifications.length), k: 'Certs' },
             ].map((s) => (
@@ -95,17 +95,18 @@ export function ResumeSheet() {
         <div>
           <p className="text-[10px] font-bold tracking-[0.34em] text-smoke">STARRING</p>
           <h3 className="mt-1 font-display text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[0.9] tracking-wide text-bone">{profile.fullName}</h3>
+          <p className="mt-1 text-xs text-mist">{profile.location}</p>
         </div>
         <div className="text-xs leading-relaxed text-mist sm:text-right">
           <a href={`mailto:${profile.email}`} className="block hover:text-bone">
             {profile.email}
           </a>
-          <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-bone">
-            LinkedIn ↗
-          </a>
-          {' · '}
           <a href={profile.links.github} target="_blank" rel="noreferrer" className="hover:text-bone">
             GitHub ↗
+          </a>
+          {' · '}
+          <a href={profile.links.website} target="_blank" rel="noreferrer" className="hover:text-bone">
+            ihrafin.iam.bd ↗
           </a>
         </div>
       </header>
@@ -127,12 +128,12 @@ export function ResumeSheet() {
             </div>
           ))}
 
-          <H>Work Experience</H>
+          <H>Experience</H>
           {experience.map((x) => (
-            <div key={x.company}>
+            <div key={`${x.company}-${x.role}`} className="mb-5">
               <div className="flex flex-wrap justify-between gap-x-3">
                 <p className="text-sm font-semibold text-bone">
-                  {x.company} — {x.role}
+                  {x.role} — {x.company}
                 </p>
                 <p className="text-xs text-smoke">{x.period}</p>
               </div>
@@ -152,9 +153,10 @@ export function ResumeSheet() {
             <div key={p.id} className="mb-3">
               <div className="flex flex-wrap justify-between gap-x-3">
                 <p className="text-sm font-semibold text-bone">{p.title}</p>
-                <p className="text-xs text-smoke">{p.year}</p>
+                {p.year && <p className="text-xs text-smoke">{p.year}</p>}
               </div>
               <p className="text-xs text-mist">{p.stack.join(', ')}</p>
+              <p className="mt-1 text-xs leading-relaxed text-mist">{p.logline}</p>
             </div>
           ))}
         </div>
@@ -188,6 +190,9 @@ export function ResumeSheet() {
               .map((iss) => `${iss}: ${certifications.filter((c) => c.issuer === iss).map((c) => c.name).join(', ')}`)
               .join(' · ')}
           </p>
+
+          <H>Languages</H>
+          <p className="text-xs leading-relaxed text-mist">{profile.languages.join(' · ')}</p>
         </div>
       </div>
     </article>

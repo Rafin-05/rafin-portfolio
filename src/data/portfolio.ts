@@ -1,64 +1,82 @@
 /**
- * Central portfolio data — generated from Sushmita's resume (Sushmita_dasari.pdf).
- * Every fact on the site comes from this file. Update it here and the whole site follows.
- * Nothing here should be added unless it appears on the resume.
+ * Central portfolio data for Imam Hasan Rafin.
+ * Every fact on the site comes from this file — update it here and the whole
+ * site follows. Facts are taken from Rafin's resume and project records;
+ * nothing here should be added unless it can be backed up.
  */
 
 export type Palette = { from: string; via: string; to: string; accent: string };
 
 export const profile = {
-  fullName: 'Dasari Venkata Ratna Sri Sushmita',
-  displayName: 'Sushmita Dasari',
-  firstName: 'SUSHMITA',
+  fullName: 'Imam Hasan Rafin',
+  displayName: 'Imam Hasan Rafin',
+  firstName: 'RAFIN',
   seriesTag: 'THE SERIES',
-  /** Fictional studio card shown at the very start of the opening sequence. */
-  originalLabel: 'A DASARI ORIGINAL',
-  role: 'Full-Stack Developer',
-  tagline: ['Full-Stack Developer', 'AI / ML', 'Java'],
+  role: 'Machine Learning • AI Products',
+  tagline: ['Machine Learning', 'AI Products', 'Full-Stack Delivery'],
   intro:
-    'A B.Tech Artificial Intelligence & Machine Learning student (CGPA 9.10) and full-stack developer building AI-powered platforms, payment systems and multi-tenant SaaS with Java, Python, React, Node.js and Docker.',
-  location: 'Surampalem, Andhra Pradesh',
-  email: 'sushmitadasari17@gmail.com',
+    'Software Engineering undergraduate majoring in Data Science at Daffodil International University, and a former Machine Learning Intern at FlyRank AI. I build ML workflows and AI-powered products — and ship the full-stack platform around the model.',
+  location: 'Mirpur 11, Dhaka, Bangladesh',
+  email: 'ihrafin03@gmail.com',
   links: {
-    linkedin: 'https://www.linkedin.com/in/sushmita-dasari-227a40284/',
-    github: 'https://github.com/Sushmitadasari',
+    github: 'https://github.com/Rafin-05',
+    website: 'https://ihrafin.iam.bd',
   },
-  resumePdf: '/assets/Sushmita_Dasari_Resume.pdf',
+  resumePdf: '/assets/Imam_Hasan_Rafin_Resume.pdf',
   portrait: {
     src: '/assets/portrait-720.webp',
     srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
-    alt: 'Portrait of Sushmita Dasari',
+    // Placeholder portrait inherited from the original design — replace before public deployment.
+    alt: 'Portrait',
   },
-  interests: ['System Design', 'Cloud Computing (AWS)', 'Machine Learning'],
+  interests: ['Machine Learning', 'NLP / LLM Integration', 'AI in Education', 'Image Processing'],
+  languages: ['Bengali (Native)', 'English (Fluent)', 'Hindi (Fluent)'],
 };
 
 export const education = [
   {
-    school: 'Aditya Engineering College',
-    place: 'Surampalem',
-    degree: 'Bachelor of Technology — Artificial Intelligence and Machine Learning',
-    period: 'October 2023 – Present',
-    score: 'CGPA 9.10',
+    school: 'Daffodil International University',
+    place: 'Dhaka',
+    degree: 'B.Sc. in Software Engineering (Major in Data Science)',
+    period: 'Expected Jun 2027',
+    score: 'CGPA 3.81 (Current)',
   },
   {
-    school: 'Sri Chaitanya Junior College',
-    place: 'Kakinada',
-    degree: 'BIEAP — MPC',
-    period: 'June 2021 – May 2023',
-    score: 'Score 925/1000',
+    school: 'BEPZA Public School & College',
+    place: 'Chattogram',
+    degree: 'Higher Secondary Certificate (HSC), Science',
+    period: '2022',
+    score: 'GPA 5.00',
+  },
+  {
+    school: 'Bangladesh Navy School and College',
+    place: 'Chattogram',
+    degree: 'Secondary School Certificate (SSC), Science',
+    period: '2020',
+    score: 'GPA 4.28',
   },
 ];
 
 export const experience = [
   {
-    company: 'Technical Hub Pvt Ltd',
-    role: 'Trainee',
-    place: 'Surampalem, AP',
-    period: 'May 2025 – June 2026',
+    company: 'FlyRank AI',
+    role: 'Machine Learning Intern',
+    place: 'Remote',
+    period: 'Jul 2026 – Oct 2026',
     points: [
-      'Completed one year of intensive Full-Stack Development (FSD) training covering frontend, backend, database integration, and deployment workflows.',
-      'Developed responsive and functional web applications by implementing user interfaces, server-side logic, and database connectivity.',
-      'Deployed and managed web applications while applying version control, debugging, and end-to-end development practices.',
+      'Applied machine learning models to real-world data as part of the team’s ML workflows.',
+      'Strengthened skills in Python, data handling and model evaluation in a production environment.',
+      'Collaborated remotely with the engineering team across the full internship.',
+    ],
+  },
+  {
+    company: 'DP-3020: Azure SQL Database',
+    role: 'Beta Course Tester',
+    place: 'Remote',
+    period: 'Mar 2026',
+    points: [
+      'Tested the beta course “Develop Data-Driven Applications with Azure SQL Database”, gaining exposure to enterprise-grade database tools.',
+      'Submitted structured feedback on course content, labs and technical clarity.',
     ],
   },
 ];
@@ -68,14 +86,14 @@ export type Metric = { value: string; label: string };
 export type Project = {
   id: string;
   title: string;
-  year: string;
+  year?: string;
   genre: string;
   logline: string;
   stack: string[];
   build: string[];
   features: string[];
   metrics: Metric[];
-  /** Omit when the repository isn't public — the GitHub button is hidden instead of linking to a 404. */
+  /** Omit when there is no public repository link to share. */
   github?: string;
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants';
@@ -83,89 +101,60 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'policyguard-ai',
-    title: 'PolicyGuard AI',
+    id: 'venus-learning',
+    title: 'Venus Learning',
     year: '2026',
-    genre: 'AI • NLP • LLM',
-    logline: 'An AI-powered policy analysis platform across web, browser extension, mobile and desktop applications.',
-    stack: ['Python', 'NLP', 'LLM', 'REST API'],
+    genre: 'AI E-Learning • Capstone • Full-Stack',
+    logline: 'An AI e-learning platform with role portals, proctored final exams and certificate gating — the SE 331 capstone.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Django', 'DRF', 'MySQL', 'Redis', 'Docker'],
     build: [
-      'Built an AI-powered policy analysis platform across web, browser extension, mobile, and desktop applications, processing 500+ policy documents with 92% accuracy and reducing manual review time by 60% across 8 policy categories.',
-      'Engineered LLM-based Q&A, key-information extraction, and REST API integration for 10+ document types, enabling real-time policy insights and reducing decision turnaround time by 45%.',
+      'Built with Imam Hossain Safin and Kaniz Fatema Ema under supervisor Md. Rashedul Alam as the SE 331 capstone — a rebuild of the legacy LearnSpace (PHP/MySQL) platform into a Next.js + Django monolith running in Docker behind Nginx.',
+      'Four role portals — learner, instructor, admin and judge — with course creation covering lessons, quizzes and one final exam per course; certificates unlock only after passing the final exam.',
+      'Browser-based AI proctoring with MediaPipe face detection: looking-away, multiple faces, tab-switch and fullscreen events feed a capped risk score for instructor review. No video is recorded and no audio is captured.',
+      'Mentor live sessions, a finance/wallet system and a light/dark theme round out the platform.',
     ],
     features: [
-      'LLM-based Q&A over policy documents',
-      'Key-information extraction',
-      'REST API integration for 10+ document types',
-      'Web, browser extension, mobile & desktop apps',
-      'Real-time policy insights',
+      'Learner, instructor, admin and judge portals',
+      'Lessons, quizzes and a proctored final exam per course',
+      'AI proctoring with risk score and instructor review',
+      'Certificates gated on passing the final exam',
+      'Mentor sessions and finance/wallet',
+      'Light and dark themes',
     ],
     metrics: [
-      { value: '500+', label: 'policy documents processed' },
-      { value: '92%', label: 'accuracy' },
-      { value: '60%', label: 'less manual review time' },
-      { value: '45%', label: 'faster decision turnaround' },
-      { value: '8', label: 'policy categories' },
+      { value: '4', label: 'role portals' },
+      { value: '3', label: 'person capstone team' },
+      { value: '100', label: 'proctoring risk-score cap' },
+      { value: '1', label: 'final exam per course' },
     ],
-    // The resume links to https://github.com/Sushmitadasari/PolicyGuard-AI, which is not public yet (404).
-    // Add `github: 'https://github.com/Sushmitadasari/PolicyGuard-AI',` back once the repo is public.
-    palette: { from: '#2a0610', via: '#7a0f24', to: '#0b0710', accent: '#ff3d5a' },
-    motif: 'shield',
-  },
-  {
-    id: 'payment-gateway',
-    title: 'Payment Gateway System',
-    year: '2026',
-    genre: 'Full-Stack • Fintech • Microservices',
-    logline: 'A full-stack UPI & card payment gateway built around a strict payment state machine.',
-    stack: ['Node.js', 'Express', 'PostgreSQL', 'React', 'Docker'],
-    build: [
-      'Built full-stack UPI & card payment gateway processing 1,000+ transactions at 99.8% uptime with a strict payment state machine (processing → success/failed).',
-      'Dockerized microservice architecture cut deployment setup by 70%; backend optimizations reduced API response time by 40% and tripled throughput under load.',
-    ],
-    features: [
-      'UPI & card payments',
-      'Strict payment state machine (processing → success / failed)',
-      'Dockerized microservice architecture',
-      'Backend optimizations for load',
-    ],
-    metrics: [
-      { value: '1,000+', label: 'transactions processed' },
-      { value: '99.8%', label: 'uptime' },
-      { value: '70%', label: 'less deployment setup' },
-      { value: '40%', label: 'faster API response' },
-      { value: '3×', label: 'throughput under load' },
-    ],
-    github: 'https://github.com/Sushmitadasari/Payment-gateway-system-Project',
-    palette: { from: '#1a0d02', via: '#8a4a07', to: '#0a0806', accent: '#ffb547' },
-    motif: 'flow',
-  },
-  {
-    id: 'multi-tenant-saas',
-    title: 'Multi-Tenant SaaS Platform',
-    year: '2026',
-    genre: 'SaaS • Security • DevOps',
-    logline: 'Shared-database multi-tenancy with strict tenant isolation and 4-level JWT/RBAC.',
-    stack: ['Node.js', 'React', 'PostgreSQL', 'Docker Compose'],
-    build: [
-      'Architected shared-database multi-tenancy for 50+ concurrent tenants with strict tenant_id isolation and 4-level JWT/RBAC, achieving zero unauthorized-access incidents across 200+ users.',
-      'Implemented Docker Compose one-command deployment, reducing environment setup time from 45 minutes to under 2 minutes.',
-    ],
-    features: [
-      'Shared-database multi-tenancy',
-      'Strict tenant_id isolation',
-      '4-level JWT / RBAC',
-      'One-command Docker Compose deployment',
-    ],
-    metrics: [
-      { value: '50+', label: 'concurrent tenants' },
-      { value: '200+', label: 'users' },
-      { value: '0', label: 'unauthorized-access incidents' },
-      { value: '45m → <2m', label: 'environment setup time' },
-    ],
-    github: 'https://github.com/Sushmitadasari/Multi-Tenant-SaaS-Platform',
-    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
+    github: 'https://github.com/Rafin-05/venus-learning',
+    palette: { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' },
     motif: 'tenants',
+  },
+  {
+    id: 'loan-management-dashboard',
+    title: 'Loan Management Dashboard',
+    genre: 'Fintech • Dashboard • Supabase',
+    logline: 'A responsive dashboard for tracking borrowers, loans and payments with authenticated CRUD.',
+    stack: ['JavaScript', 'HTML/CSS', 'Supabase'],
+    build: [
+      'Built a responsive loan management dashboard covering borrower, loan and payment tracking end to end.',
+      'Implemented secure authentication with Supabase Auth and designed the database for full CRUD operations.',
+      'Created a modern, responsive UI with custom CSS, dark mode and smooth interactions.',
+    ],
+    features: [
+      'Borrower, loan and payment tracking',
+      'Supabase Auth sign-in',
+      'Database-backed CRUD operations',
+      'Responsive UI with dark mode',
+    ],
+    metrics: [
+      { value: '3', label: 'tracked entities: borrowers, loans, payments' },
+      { value: 'CRUD', label: 'full create-read-update-delete flow' },
+      { value: 'Auth', label: 'Supabase-secured access' },
+    ],
+    palette: { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' },
+    motif: 'flow',
   },
 ];
 
@@ -180,62 +169,54 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
-    id: 'algouniversity',
-    title: 'Tech Fellow',
-    org: 'AlgoUniversity',
-    detail: 'Selected through competitive national selection — advanced DSA, algorithm optimization, and competitive coding.',
-    laurel: 'National Selection',
+    id: 'agent-x',
+    title: '7th in University',
+    org: 'Agent X AI Prompt Engineering Competition',
+    detail: 'Ranked 7th in the university and 77th nationally in the NetCom Learning Agent X AI Prompt Engineering Competition (Jun 2025).',
+    laurel: '77th Nationally',
   },
   {
-    id: 'flipkart-grid',
-    title: 'Semi-Finalist',
-    org: 'Flipkart GRiD 7.0',
-    detail: 'Competed among top national engineering talent.',
-    laurel: 'Semi-Finalist',
-    link: 'https://drive.google.com/file/d/16pXA2hssyJqlYMr27wfi6U4bjKDLvh9f/view?usp=drive_link',
+    id: 'ai-bootcamp',
+    title: 'Top 80 Selected',
+    org: 'Grameenphone Academy AI Bootcamp',
+    detail: 'Selected in the top 80 participants, recognised for creativity, innovation and practical application of AI (Oct 2026).',
+    laurel: 'AI Bootcamp',
   },
   {
-    id: 'branch-topper',
-    title: 'AIML Branch Topper',
-    org: 'B.Tech AI & ML',
-    detail: '9.24 SGPA for the semester.',
-    laurel: 'Branch Topper',
+    id: 'flyrank',
+    title: 'ML Intern',
+    org: 'FlyRank AI',
+    detail: 'Completed a remote Machine Learning internship (Jul–Oct 2026), applying models to real-world data with Python and model evaluation.',
+    laurel: 'Industry Experience',
   },
   {
-    id: 'competitive-coding',
-    title: '850+ Problems Solved',
-    org: 'LeetCode • GFG • CodeChef',
-    detail: 'LeetCode: 350+ DSA problems (peak rating 1442). GFG: 300+ problems (rating 1436). CodeChef: 200+ problems.',
-    laurel: 'Competitive Coding',
-  },
-  {
-    id: 'hackerrank',
-    title: '5-Star Badges',
-    org: 'HackerRank',
-    detail: '5-star badges in C, Python, Java, and SQL.',
-    laurel: 'Four Languages',
+    id: 'cgpa',
+    title: 'CGPA 3.81',
+    org: 'Daffodil International University',
+    detail: 'Current CGPA in B.Sc. Software Engineering, majoring in Data Science — after an HSC GPA of 5.00.',
+    laurel: 'Data Science Major',
   },
 ];
 
-export type Certification = { issuer: string; name: string; link: string };
+export type Certification = { issuer: string; name: string; period?: string; link?: string };
 
 export const certifications: Certification[] = [
-  { issuer: 'NPTEL', name: 'Database Management System', link: 'https://drive.google.com/file/d/1MqkJHchXeaGD4S8mzPmEGxEYddAsxAjN/view?usp=drive_link' },
-  { issuer: 'NPTEL', name: 'Fundamentals of Artificial Intelligence', link: 'https://drive.google.com/file/d/1GqyUQ-lrE-bHaN457t6fIdssgGG4HMXf/view?usp=drive_link' },
-  { issuer: 'NPTEL', name: 'Deep Learning', link: 'https://drive.google.com/file/d/1PWSRP5SQDPzkoTCF3A24eIJoSpTwgsff/view?usp=sharing' },
-  { issuer: 'AWS', name: 'AWS Certified AI Practitioner', link: 'https://drive.google.com/file/d/1h8e5p0a9T6f5gBaOP2ROfwWHZfkkspGn/view?usp=drive_link' },
-  { issuer: 'AWS', name: 'AWS Academy Graduate – Cloud Foundations', link: 'https://www.credly.com/badges/2d4810f9-3dbe-444d-99b9-61312ea5e7df/public_url' },
-  { issuer: 'MongoDB', name: 'MongoDB Certified Associate Developer', link: 'https://www.credly.com/badges/fd3362bd-743a-4c4d-a68e-b1fdc5d46811/public_url' },
-  { issuer: 'GitHub', name: 'GitHub Foundations', link: 'https://drive.google.com/file/d/1o0fkCAMRWTg1oMwxlqu6t6wnOpBv66Vq/view?usp=sharing' },
-  { issuer: 'Pearson', name: 'IT Specialist – HTML and CSS', link: 'https://www.credly.com/badges/e4a55298-e396-41d8-a032-283aafe9fab7/public_url' },
-  { issuer: 'Oracle', name: 'Java Certified Foundations Associate', link: 'https://drive.google.com/file/d/1g-yyceHtLg_k2RWiOIJqH0MMcGlaH90P/view?usp=sharing' },
-  { issuer: 'Oracle', name: 'Oracle Certified Foundations Associate – Database', link: 'https://drive.google.com/file/d/10-DzabbcH2vHrI6bAohoT8czKRZMa2kV/view?usp=drive_link' },
-  { issuer: 'Cisco', name: 'HTML Essentials', link: 'https://www.credly.com/badges/eb27ca95-3b2a-4948-bef9-0385d1d49055/public_url' },
-  { issuer: 'Cisco', name: 'CSS Essentials', link: 'https://www.credly.com/badges/3b37497f-6a61-4889-af3c-ed337a460a0b/public_url' },
-  { issuer: 'Cisco', name: 'JavaScript Essentials 1', link: 'https://www.credly.com/badges/9cdd4d55-6ecc-463f-b254-811ccdd0539c/public_url' },
-  { issuer: 'Cisco', name: 'JavaScript Essentials 2', link: 'https://www.credly.com/badges/0e1b036e-4318-4c8e-b750-2aca77314442/public_url' },
-  { issuer: 'Cisco', name: 'Python Essentials 1', link: 'https://www.credly.com/badges/0e21e3eb-d8ef-4770-95d7-dcbd6f8696b1/public_url' },
-  { issuer: 'Udemy', name: 'Microsoft Azure Hands-On Training (AZ-900, AZ-104, AZ-305)', link: 'https://drive.google.com/file/d/1KrXClhY0nJ3Acxs7DioNf4Q1rpaMvgPT/view?usp=sharing' },
+  { issuer: 'Simplilearn', name: 'Getting Started with Machine Learning Algorithms', period: 'Apr 2026' },
+  { issuer: 'Grameenphone Academy', name: 'AI Workflows & Agents', period: 'Jun 2026' },
+  { issuer: 'Grameenphone Academy', name: 'GenAI & Prompt Engineering', period: 'Jun 2026' },
+  { issuer: 'Grameenphone Academy', name: 'AI+ Superpresentations', period: 'Jun 2026' },
+  { issuer: 'Grameenphone Academy', name: 'Zero-Code App @ Vibe Coding', period: 'Jun 2026' },
+  { issuer: 'ScholarHat', name: 'Software Architecture & System Design Foundations', period: 'Mar 2026' },
+  { issuer: 'Microsoft', name: 'Microsoft Copilot Training', period: 'Oct 2025' },
+  { issuer: 'NetCom Learning', name: 'AI Agent Building Training', period: 'Jun 2025' },
+  { issuer: 'AICERTs', name: 'AI+ Prompt Engineer Level 1™', period: 'Jun 2025' },
+  { issuer: 'Daffodil International University', name: 'Virtual AI Camp 2.0', period: 'Apr 2026' },
+  { issuer: 'GoEdu', name: 'Critical Thinking for Professional Success', period: 'May 2025' },
+  { issuer: 'British Council', name: 'Social Interaction (Level B1)', period: 'Sep 2025' },
+  { issuer: 'National Youth Training Academy', name: 'Spoken English', period: 'Jan 2021' },
+  { issuer: 'Futurenation, UNDP Bangladesh', name: 'Preparatory Online Training on IELTS Writing Module', period: 'Jul 2026' },
+  { issuer: 'Futurenation, UNDP Bangladesh', name: 'Preparatory Online Training on IELTS Reading Module', period: 'Jul 2026' },
+  { issuer: 'Futurenation, UNDP Bangladesh', name: 'Preparatory Online Training on IELTS Listening Module', period: 'Jul 2026' },
 ];
 
 export type Skill = { name: string; mono: string; note?: string };
@@ -243,14 +224,29 @@ export type SkillCategory = { id: string; title: string; subtitle: string; skill
 
 export const skillCategories: SkillCategory[] = [
   {
+    id: 'ai-ml',
+    title: 'AI / ML',
+    subtitle: 'Models, data and LLM workflows',
+    skills: [
+      { name: 'Machine Learning', mono: 'Ml', note: 'Primary' },
+      { name: 'Python', mono: 'Py' },
+      { name: 'NumPy', mono: 'Np' },
+      { name: 'Pandas', mono: 'Pd' },
+      { name: 'Scikit-Learn', mono: 'Sk' },
+      { name: 'Prompt Engineering', mono: 'Pe' },
+      { name: 'NLP / LLM Integration', mono: 'Nl' },
+    ],
+  },
+  {
     id: 'languages',
     title: 'Languages',
-    subtitle: 'Java is the primary language',
+    subtitle: 'Across the stack',
     skills: [
-      { name: 'Java', mono: 'Jv', note: 'Primary' },
-      { name: 'Python', mono: 'Py' },
+      { name: 'JavaScript', mono: 'Js' },
+      { name: 'TypeScript', mono: 'Ts' },
+      { name: 'Java', mono: 'Jv' },
       { name: 'C', mono: 'C' },
-      { name: 'C++', mono: 'C+' },
+      { name: 'PHP', mono: 'Ph' },
     ],
   },
   {
@@ -259,42 +255,32 @@ export const skillCategories: SkillCategory[] = [
     subtitle: 'Interfaces & the web platform',
     skills: [
       { name: 'React', mono: 'Re' },
-      { name: 'HTML', mono: 'Ht' },
-      { name: 'CSS', mono: 'Cs' },
-      { name: 'JavaScript', mono: 'Js' },
+      { name: 'Next.js', mono: 'Nx' },
+      { name: 'Tailwind CSS', mono: 'Tw' },
+      { name: 'HTML/CSS', mono: 'Hc' },
     ],
   },
   {
     id: 'backend',
     title: 'Backend',
-    subtitle: 'Server-side logic',
+    subtitle: 'APIs and server-side logic',
     skills: [
-      { name: 'Node.js', mono: 'No' },
-      { name: 'Express.js', mono: 'Ex' },
+      { name: 'Django', mono: 'Dj' },
+      { name: 'Django REST Framework', mono: 'Dr' },
+      { name: 'Supabase', mono: 'Sb' },
+      { name: 'Redis', mono: 'Rd' },
     ],
   },
   {
-    id: 'infra',
-    title: 'Infra & Tools',
-    subtitle: 'Shipping & architecture',
+    id: 'data-tools',
+    title: 'Data & Tools',
+    subtitle: 'Databases, shipping, collaboration',
     skills: [
-      { name: 'Docker', mono: 'Dk' },
-      { name: 'Docker Compose', mono: 'Dc' },
-      { name: 'REST APIs', mono: 'Ap' },
-      { name: 'Microservices', mono: 'Ms' },
-      { name: 'JWT Auth', mono: 'Jw' },
-      { name: 'Git / GitHub', mono: 'Gt' },
-      { name: 'Postman', mono: 'Pm' },
-    ],
-  },
-  {
-    id: 'databases',
-    title: 'Databases',
-    subtitle: 'Indexing • Normalization',
-    skills: [
-      { name: 'PostgreSQL', mono: 'Pg' },
-      { name: 'MongoDB', mono: 'Mg' },
       { name: 'MySQL', mono: 'My' },
+      { name: 'PostgreSQL', mono: 'Pg' },
+      { name: 'Docker', mono: 'Dk' },
+      { name: 'Git / GitHub', mono: 'Gt' },
+      { name: 'MS Excel', mono: 'Xl' },
     ],
   },
   {
@@ -302,53 +288,40 @@ export const skillCategories: SkillCategory[] = [
     title: 'CS Fundamentals',
     subtitle: 'The foundations',
     skills: [
-      { name: 'DSA', mono: 'Ds' },
-      { name: 'OS', mono: 'Os' },
-      { name: 'CN', mono: 'Cn' },
-      { name: 'DBMS', mono: 'Db' },
-      { name: 'OOPs', mono: 'Oo' },
-      { name: 'Collections', mono: 'Co' },
-      { name: 'Multithreading', mono: 'Mt' },
-    ],
-  },
-  {
-    id: 'interests',
-    title: 'Interests',
-    subtitle: 'Coming soon to the series',
-    skills: [
-      { name: 'System Design', mono: 'Sd' },
-      { name: 'Cloud Computing (AWS)', mono: 'Aw' },
-      { name: 'Machine Learning', mono: 'Ml' },
+      { name: 'OOP', mono: 'Oo' },
+      { name: 'Data Structures & Algorithms', mono: 'Ds' },
+      { name: 'Software Architecture', mono: 'Sa' },
     ],
   },
 ];
 
 /**
  * Factual cross-references shown when a skill card is hovered/tapped:
- * where the skill appears in the projects, certifications or achievements on the resume.
+ * where the skill appears in the projects, experience or certifications shown here.
  */
 export const skillEvidence: Record<string, string[]> = {
-  Java: ['Oracle Java Certified Foundations Associate', 'HackerRank 5-star'],
-  Python: ['PolicyGuard AI', 'Cisco Python Essentials 1', 'HackerRank 5-star'],
-  C: ['HackerRank 5-star'],
-  React: ['Payment Gateway System', 'Multi-Tenant SaaS Platform'],
-  HTML: ['Pearson IT Specialist – HTML and CSS', 'Cisco HTML Essentials'],
-  CSS: ['Pearson IT Specialist – HTML and CSS', 'Cisco CSS Essentials'],
-  JavaScript: ['Cisco JavaScript Essentials 1 & 2'],
-  'Node.js': ['Payment Gateway System', 'Multi-Tenant SaaS Platform'],
-  'Express.js': ['Payment Gateway System'],
-  Docker: ['Payment Gateway System'],
-  'Docker Compose': ['Multi-Tenant SaaS Platform'],
-  'REST APIs': ['PolicyGuard AI'],
-  Microservices: ['Payment Gateway System'],
-  'JWT Auth': ['Multi-Tenant SaaS Platform'],
-  'Git / GitHub': ['GitHub Foundations'],
-  PostgreSQL: ['Payment Gateway System', 'Multi-Tenant SaaS Platform'],
-  MongoDB: ['MongoDB Certified Associate Developer'],
-  DBMS: ['NPTEL Database Management System', 'Oracle Database Foundations'],
-  DSA: ['AlgoUniversity Tech Fellow', '850+ problems solved'],
-  'Cloud Computing (AWS)': ['AWS Certified AI Practitioner', 'AWS Academy Cloud Foundations'],
-  'Machine Learning': ['B.Tech AI & ML', 'NPTEL Deep Learning'],
+  'Machine Learning': ['FlyRank AI internship', 'Simplilearn ML Algorithms'],
+  Python: ['FlyRank AI internship', 'Data Science major'],
+  NumPy: ['ML workflows at FlyRank AI'],
+  Pandas: ['Data handling at FlyRank AI'],
+  'Scikit-Learn': ['Model evaluation at FlyRank AI'],
+  'Prompt Engineering': ['Agent X — 7th university, 77th national', 'AI+ Prompt Engineer Level 1'],
+  'NLP / LLM Integration': ['GenAI & Prompt Engineering', 'AI Workflows & Agents'],
+  JavaScript: ['Loan Management Dashboard', 'Venus Learning'],
+  TypeScript: ['Venus Learning frontend'],
+  React: ['Venus Learning'],
+  'Next.js': ['Venus Learning'],
+  'Tailwind CSS': ['Venus Learning UI'],
+  'HTML/CSS': ['Loan Management Dashboard'],
+  Django: ['Venus Learning backend'],
+  'Django REST Framework': ['Venus Learning APIs'],
+  Supabase: ['Loan Management Dashboard auth & data'],
+  Redis: ['Venus Learning stack'],
+  MySQL: ['Venus Learning database'],
+  PostgreSQL: ['Relational data modelling'],
+  Docker: ['Venus Learning deployment'],
+  'Git / GitHub': ['Venus Learning team workflow'],
+  'Software Architecture': ['ScholarHat System Design Foundations', 'Venus Learning'],
 };
 
 export type Episode = {
@@ -378,80 +351,80 @@ export const seasons: Season[] = [
   {
     number: 1,
     title: 'The Beginning',
-    period: '2021 – 2023',
-    synopsis: 'Intermediate years at Sri Chaitanya Junior College, Kakinada — Mathematics, Physics and Chemistry.',
+    period: '2020 – 2022',
+    synopsis: 'School years in Chattogram — SSC at Bangladesh Navy School and College, then HSC Science at BEPZA Public School & College.',
     episodes: [
       {
         code: 'S01 E01',
         title: 'The Foundation',
-        description: 'BIEAP, MPC at Sri Chaitanya Junior College, Kakinada — finishing with a score of 925/1000.',
-        tags: ['MPC', 'BIEAP'],
-        runtime: 'Jun 2021 – May 2023',
+        description: 'SSC, Science at Bangladesh Navy School and College, Chattogram — GPA 4.28.',
+        tags: ['SSC', 'Science', 'Chattogram'],
+        runtime: '2020',
+        palette: ocean,
+      },
+      {
+        code: 'S01 E02',
+        title: 'Perfect Score',
+        description: 'HSC, Science at BEPZA Public School & College, Chattogram — GPA 5.00.',
+        tags: ['HSC', 'Science', 'GPA 5.00'],
+        runtime: '2022',
         palette: amber,
       },
     ],
   },
   {
     number: 2,
-    title: 'Enter: AI & ML',
+    title: 'Enter: Data Science',
     period: '2023 – Present',
-    synopsis: 'B.Tech in Artificial Intelligence and Machine Learning at Aditya Engineering College, Surampalem.',
+    synopsis: 'B.Sc. in Software Engineering, majoring in Data Science, at Daffodil International University in Dhaka.',
     episodes: [
       {
         code: 'S02 E01',
         title: 'The Engineer',
-        description: 'Bachelor of Technology in Artificial Intelligence and Machine Learning — CGPA 9.10.',
-        tags: ['B.Tech', 'AI & ML', 'CGPA 9.10'],
-        runtime: 'Oct 2023 – Present',
+        description: 'Software Engineering with a Data Science major at DIU — current CGPA 3.81, expected to graduate Jun 2027.',
+        tags: ['DIU', 'Data Science', 'CGPA 3.81'],
+        runtime: 'Expected Jun 2027',
         palette: violet,
       },
       {
         code: 'S02 E02',
-        title: 'The Topper',
-        description: 'AIML Branch Topper with a 9.24 SGPA for the semester.',
-        tags: ['9.24 SGPA', 'Branch Topper'],
-        runtime: 'One semester',
+        title: 'The Prompt Engineer',
+        description: 'Agent X AI Prompt Engineering Competition — 7th in the university and 77th nationally.',
+        tags: ['Prompt Engineering', 'Agent X'],
+        runtime: 'Jun 2025',
         palette: crimson,
-      },
-      {
-        code: 'S02 E03',
-        title: 'The Problem Solver',
-        description: 'LeetCode 350+ (peak 1442), GFG 300+ (1436), CodeChef 200+ and HackerRank 5-star badges in C, Python, Java and SQL.',
-        tags: ['DSA', 'LeetCode', 'GFG', 'CodeChef', 'HackerRank'],
-        runtime: '850+ problems',
-        palette: jade,
       },
     ],
   },
   {
     number: 3,
-    title: 'Learning to Build',
-    period: '2025 – 2026',
-    synopsis: 'One year of intensive Full-Stack Development training as a Trainee at Technical Hub Pvt Ltd.',
+    title: 'Into Industry',
+    period: '2026',
+    synopsis: 'A Machine Learning internship at FlyRank AI and beta-testing an Azure SQL Database course.',
     episodes: [
       {
         code: 'S03 E01',
-        title: 'The Trainee',
-        description: 'Intensive Full-Stack Development training covering frontend, backend, database integration and deployment workflows.',
-        tags: ['FSD', 'Frontend', 'Backend', 'Databases'],
-        runtime: 'May 2025 – Jun 2026',
-        palette: ocean,
+        title: 'The Intern',
+        description: 'Machine Learning Intern at FlyRank AI (remote) — models on real-world data, Python, data handling and model evaluation.',
+        tags: ['FlyRank AI', 'Machine Learning', 'Python'],
+        runtime: 'Jul – Oct 2026',
+        palette: jade,
       },
       {
         code: 'S03 E02',
-        title: 'The Developer',
-        description: 'Developed responsive web applications — user interfaces, server-side logic and database connectivity.',
-        tags: ['React', 'Node.js', 'Express.js'],
-        runtime: 'Technical Hub',
-        palette: violet,
+        title: 'The Tester',
+        description: 'Beta Course Tester for DP-3020 Azure SQL Database — structured feedback on content, labs and clarity.',
+        tags: ['Azure SQL', 'Beta Testing'],
+        runtime: 'Mar 2026',
+        palette: ocean,
       },
       {
         code: 'S03 E03',
-        title: 'The Deployer',
-        description: 'Deployed and managed web applications with version control, debugging and end-to-end development practices.',
-        tags: ['Git / GitHub', 'Deployment'],
-        runtime: 'Technical Hub',
-        palette: jade,
+        title: 'Top 80',
+        description: 'Selected in the top 80 of the Grameenphone Academy AI Bootcamp for creativity and practical AI application.',
+        tags: ['AI Bootcamp', 'Grameenphone Academy'],
+        runtime: 'Oct 2026',
+        palette: amber,
       },
     ],
   },
@@ -459,31 +432,23 @@ export const seasons: Season[] = [
     number: 4,
     title: 'Building Real Products',
     period: '2026',
-    synopsis: 'Three Originals — an AI platform, a payment gateway and a multi-tenant SaaS — plus national-level recognition.',
+    synopsis: 'Two Originals — an AI e-learning capstone and a loan management dashboard.',
     episodes: [
       {
         code: 'S04 E01',
-        title: 'The AI Builder',
-        description: 'PolicyGuard AI — LLM-based Q&A and key-information extraction across 500+ policy documents at 92% accuracy.',
-        tags: ['Python', 'NLP', 'LLM'],
+        title: 'Venus Learning',
+        description: 'SE 331 capstone AI e-learning platform: four role portals, proctored final exams, AI proctoring risk scores and gated certificates.',
+        tags: ['Next.js', 'Django', 'AI Proctoring', 'Docker'],
         runtime: '2026',
-        palette: crimson,
+        palette: violet,
       },
       {
         code: 'S04 E02',
-        title: 'The Architect',
-        description: 'Payment Gateway System and Multi-Tenant SaaS Platform — state machines, microservices, tenant isolation and RBAC.',
-        tags: ['Node.js', 'PostgreSQL', 'Docker'],
-        runtime: '2026',
-        palette: amber,
-      },
-      {
-        code: 'S04 E03',
-        title: 'The Fellow',
-        description: 'Selected as a Tech Fellow at AlgoUniversity and reached the Semi-Finals of Flipkart GRiD 7.0.',
-        tags: ['AlgoUniversity', 'Flipkart GRiD 7.0'],
-        runtime: 'National stage',
-        palette: ocean,
+        title: 'The Dashboard',
+        description: 'Loan Management Dashboard — borrower, loan and payment tracking with Supabase Auth and CRUD.',
+        tags: ['JavaScript', 'Supabase', 'Dashboard'],
+        runtime: 'Original',
+        palette: jade,
       },
     ],
   },
@@ -491,15 +456,15 @@ export const seasons: Season[] = [
     number: 5,
     title: "What's Next",
     period: 'Now streaming',
-    synopsis: 'The interests on the resume point to the next arc of the story.',
+    synopsis: 'The next arc: deeper ML/AI work, from NLP and LLM integration to image processing.',
     episodes: [
       {
         code: 'S05 E01',
         title: 'The Next Chapter',
-        description: 'Exploring System Design, Cloud Computing (AWS) and Machine Learning.',
-        tags: ['System Design', 'AWS', 'Machine Learning'],
+        description: 'Growing from ML internships and AI products toward production machine learning roles.',
+        tags: ['Machine Learning', 'NLP / LLM', 'Image Processing'],
         runtime: 'In production',
-        palette: violet,
+        palette: crimson,
       },
     ],
   },
@@ -508,16 +473,16 @@ export const seasons: Season[] = [
 export type TopPick = { label: string; title: string; detail: string; palette: Palette };
 
 export const topPicks: TopPick[] = [
-  { label: 'Primary language', title: 'Java', detail: 'Listed as primary on the resume • Oracle certified', palette: amber },
-  { label: 'The AI Original', title: 'PolicyGuard AI', detail: '500+ documents • 92% accuracy', palette: crimson },
-  { label: 'Biggest stage', title: 'Flipkart GRiD 7.0', detail: 'Semi-Finalist', palette: ocean },
-  { label: 'National selection', title: 'AlgoUniversity', detail: 'Tech Fellow', palette: violet },
-  { label: 'Academic high', title: 'Branch Topper', detail: '9.24 SGPA in AI & ML', palette: jade },
-  { label: 'Cloud credential', title: 'AWS AI Practitioner', detail: 'AWS Certified', palette: amber },
-  { label: 'Problems solved', title: '850+', detail: 'LeetCode 350+ • GFG 300+ • CodeChef 200+', palette: crimson },
-  { label: 'The training arc', title: '1 Year of FSD', detail: 'Technical Hub Pvt Ltd', palette: ocean },
-  { label: 'Database credential', title: 'MongoDB', detail: 'Certified Associate Developer', palette: jade },
-  { label: 'Current focus', title: 'System Design', detail: 'with Cloud (AWS) & Machine Learning', palette: violet },
+  { label: 'Industry role', title: 'FlyRank AI', detail: 'Machine Learning Intern · Jul–Oct 2026', palette: jade },
+  { label: 'The capstone', title: 'Venus Learning', detail: 'AI e-learning · proctored exams · 4 portals', palette: violet },
+  { label: 'National stage', title: '77th Nationally', detail: 'Agent X prompt engineering · 7th in university', palette: crimson },
+  { label: 'AI bootcamp', title: 'Top 80', detail: 'Grameenphone Academy AI Bootcamp', palette: amber },
+  { label: 'Academic record', title: 'CGPA 3.81', detail: 'DIU Software Engineering · Data Science', palette: ocean },
+  { label: 'Perfect HSC', title: 'GPA 5.00', detail: 'HSC Science, Chattogram', palette: amber },
+  { label: 'Primary craft', title: 'Machine Learning', detail: 'Python · Pandas · Scikit-Learn', palette: jade },
+  { label: 'Fintech build', title: 'Loan Dashboard', detail: 'Supabase Auth · borrower & payment tracking', palette: ocean },
+  { label: 'Certified', title: `${certifications.length} Credentials`, detail: 'ML, GenAI, architecture, English', palette: violet },
+  { label: 'Current focus', title: 'AI Products', detail: 'NLP / LLM integration · full-stack delivery', palette: crimson },
 ];
 
 /** Slides for the "▶ Play Intro" cinematic sequence. */
@@ -526,89 +491,59 @@ export type IntroSlide = { kicker: string; title: string; lines: string[]; chips
 export const introSlides: IntroSlide[] = [
   {
     kicker: 'Education',
-    title: 'B.Tech · AI & ML',
-    lines: ['Aditya Engineering College, Surampalem', 'October 2023 – Present'],
-    chips: ['CGPA 9.10'],
+    title: 'Software Engineering · Data Science',
+    lines: ['Daffodil International University, Dhaka', 'Expected Jun 2027'],
+    chips: ['CGPA 3.81'],
+  },
+  {
+    kicker: 'Experience',
+    title: 'Machine Learning Intern',
+    lines: ['FlyRank AI (Remote) · Jul – Oct 2026', 'Models on real-world data · Python · model evaluation'],
+    chips: ['FlyRank AI'],
   },
   {
     kicker: 'Skills',
-    title: 'Java first.',
-    lines: ['Python, C, C++ · React, Node.js, Express.js', 'PostgreSQL, MongoDB, MySQL · Docker, REST, JWT'],
-    chips: ['Java', 'Python', 'React', 'Node.js', 'Docker', 'PostgreSQL'],
-  },
-  {
-    kicker: 'Training',
-    title: 'The Training Arc',
-    lines: ['One year of intensive Full‑Stack Development training', 'Trainee · Technical Hub Pvt Ltd · May 2025 – June 2026', 'Frontend · Backend · Databases · Deployment'],
+    title: 'ML first.',
+    lines: ['Python, Pandas, Scikit-Learn · prompt engineering', 'Next.js, Django, MySQL, Docker to ship it'],
+    chips: ['Python', 'Machine Learning', 'Django', 'Next.js', 'Docker'],
   },
   {
     kicker: 'Projects',
-    title: 'Three Originals',
-    lines: ['PolicyGuard AI — 500+ documents, 92% accuracy', 'Payment Gateway — 1,000+ transactions, 99.8% uptime', 'Multi-Tenant SaaS — 50+ tenants, zero unauthorized access'],
+    title: `${projects.length} Originals`,
+    lines: ['Venus Learning — AI e-learning with proctored final exams', 'Loan Management Dashboard — Supabase-backed tracking'],
   },
   {
     kicker: 'Achievements',
     title: 'Top Moments',
-    lines: ['Tech Fellow — AlgoUniversity', 'Semi-Finalist — Flipkart GRiD 7.0', 'AIML Branch Topper — 9.24 SGPA'],
+    lines: ['Agent X — 7th university, 77th nationally', 'Top 80 — Grameenphone Academy AI Bootcamp'],
   },
   {
     kicker: 'Certified',
-    title: '16 Certifications',
-    lines: ['AWS · MongoDB · Oracle · GitHub · Pearson', 'NPTEL · Cisco · Udemy'],
+    title: `${certifications.length} Certifications`,
+    lines: ['Simplilearn ML · Grameenphone GenAI', 'ScholarHat architecture · Microsoft · AICERTs'],
   },
   {
     kicker: 'Current mission',
-    title: 'Now exploring',
-    lines: ['System Design · Cloud Computing (AWS) · Machine Learning'],
+    title: 'Now building',
+    lines: ['Machine Learning • AI Products • Full-Stack Delivery'],
   },
 ];
 
-export type ProfileId = 'sushmita' | 'recruiter' | 'developer' | 'creative';
-export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
+export type SectionId = 'originals' | 'skills' | 'journey' | 'moments' | 'picks' | 'story';
 
-export const viewerProfiles: {
-  id: ProfileId;
-  name: string;
-  blurb: string;
-  color: string;
-  order: SectionId[];
-}[] = [
-  {
-    id: 'sushmita',
-    name: 'Sushmita',
-    blurb: 'The full series, in order',
-    color: '#e5132b',
-    order: ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'story'],
-  },
-  {
-    id: 'recruiter',
-    name: 'Recruiter',
-    blurb: 'Resume, achievements & skills first',
-    color: '#4cc9ff',
-    order: ['story', 'moments', 'skills', 'originals', 'about', 'journey', 'picks'],
-  },
-  {
-    id: 'developer',
-    name: 'Developer',
-    blurb: 'Projects, stack & GitHub first',
-    color: '#46e3a8',
-    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
-  },
-  {
-    id: 'creative',
-    name: 'Creative',
-    blurb: 'The story arc & highlights first',
-    color: '#ffb547',
-    order: ['journey', 'picks', 'originals', 'moments', 'about', 'skills', 'story'],
-  },
-];
+/** Fixed section order for every visitor — no opening gate, no viewer profiles. */
+export const sectionOrder: SectionId[] = ['originals', 'skills', 'journey', 'moments', 'picks', 'story'];
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
-  about: { nav: 'About', card: 'About Me', meta: 'The Pilot • Education & training', palette: violet },
-  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
-  originals: { nav: 'Originals', card: 'My Projects', meta: `${projects.length} Originals • 2026`, palette: crimson },
-  picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Top 10 from the resume', palette: jade },
+  originals: { nav: 'Originals', card: 'My Projects', meta: `${projects.length} Originals`, palette: violet },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
+  journey: {
+    nav: 'Journey',
+    card: 'My Journey',
+    meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`,
+    palette: amber,
+  },
   moments: { nav: 'Moments', card: 'My Achievements', meta: `${achievements.length} Moments • ${certifications.length} Certifications`, palette: crimson },
+  picks: { nav: 'Top Picks', card: 'Top Picks', meta: `Top ${topPicks.length} highlights`, palette: jade },
   story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume • View & download', palette: violet },
 };
