@@ -26,8 +26,7 @@ export const profile = {
   portrait: {
     src: '/assets/portrait-720.webp',
     srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
-    // Placeholder portrait inherited from the original design — replace before public deployment.
-    alt: 'Portrait',
+    alt: 'Portrait of Imam Hasan Rafin',
   },
   interests: ['Machine Learning', 'NLP / LLM Integration', 'AI in Education', 'Image Processing'],
   languages: ['Bengali (Native)', 'English (Fluent)', 'Hindi (Fluent)'],

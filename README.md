@@ -27,10 +27,10 @@ npm run preview
 
 The static site is written to `dist/` and can be deployed as-is to Vercel, Netlify or any static host serving from the domain root. (Asset paths are absolute, so a GitHub Pages *project* subpath such as `/rafin-portfolio/` would need a Vite `base` setting first.)
 
-## Before public deployment — two pending assets
+## Assets
 
-1. **Portrait photo (placeholder):** the current portrait files are inherited from the original design and are **not** Rafin. Replace `pic1.jpeg` (high-res photo) and `pic.png` (background-removed cutout with the same framing) with Rafin’s photos, then run `npm run images` to rebuild the responsive WebP portraits and social share image in `public/assets/`. Update `profile.portrait.alt` in `src/data/portfolio.ts` at the same time.
-2. **Resume PDF:** the site links to `/assets/Imam_Hasan_Rafin_Resume.pdf`, which is not in the repo yet. Add the PDF at `public/assets/Imam_Hasan_Rafin_Resume.pdf` so the View/Download Resume actions work.
+- **Portrait photo:** `pic1.jpeg` is Rafin’s high-res photo; the responsive WebP portraits and social share image in `public/assets/` are generated from it. To change the photo, replace `pic1.jpeg` and regenerate `portrait-420.webp`, `portrait-720.webp`, `portrait-1100.webp` and `og-image.jpg`.
+- **Resume PDF:** served from `public/assets/Imam_Hasan_Rafin_Resume.pdf`.
 
 ## Updating the content
 
