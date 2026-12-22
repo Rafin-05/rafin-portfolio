@@ -10,7 +10,7 @@ export type Palette = { from: string; via: string; to: string; accent: string };
 export const profile = {
   fullName: 'Imam Hasan Rafin',
   displayName: 'Imam Hasan Rafin',
-  firstName: 'RAFIN',
+  firstName: 'IMAM HASAN RAFIN',
   seriesTag: 'THE SERIES',
   role: 'Machine Learning • AI Products',
   tagline: ['Machine Learning', 'AI Products', 'Full-Stack Delivery'],
